@@ -1,0 +1,14 @@
+# Shell scripts must stay LF or Git Bash on Windows fails on the carriage returns.
+*.sh text eol=lf
+
+# Keep Python LF as well so ruff and diffs behave the same on every machine.
+*.py text eol=lf
+
+# Binary fixtures in sample_docs and tests; never normalise line endings.
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.db binary
+
+# SQL fixtures run inside Linux containers.
+*.sql text eol=lf

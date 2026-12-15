@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-chat"
+version = "0.1.0"
+description = "Standalone agent chat microservice (FastAPI + LiteLLM)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.119",
+    "uvicorn[standard]>=0.34",
+    "sqlalchemy[asyncio]>=2.0",
+    "asyncpg>=0.30",
+    "openai>=1.99",
+    "httpx>=0.28",
+    "pydantic-settings>=2.7",
+    "cryptography>=45.0",
+    "langfuse>=3.14",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.9",
+    "mypy>=1.14",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentchat"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "RET504"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+check_untyped_defs = true
+warn_redundant_casts = true
+no_implicit_optional = true
+mypy_path = "src"
+packages = ["agentchat"]
+
+[[tool.mypy.overrides]]
+module = ["langfuse.*"]
+ignore_missing_imports = true

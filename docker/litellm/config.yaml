@@ -1,0 +1,27 @@
+# Example LiteLLM proxy config; edit the model list to what your deployment has keys for.
+# model_name is what the agent-chat service stores in agent_chat_models.model_id.
+# slugs per LiteLLM's model index (Dec 2026); keep one cheap fast model for background jobs.
+model_list:
+  - model_name: gpt-5.6-sol
+    litellm_params:
+      model: openai/gpt-5.6-sol
+      api_key: os.environ/OPENAI_API_KEY
+
+  - model_name: gpt-5.6-luna
+    litellm_params:
+      model: openai/gpt-5.6-luna
+      api_key: os.environ/OPENAI_API_KEY
+
+  - model_name: gpt-5.4-mini
+    litellm_params:
+      model: openai/gpt-5.4-mini
+      api_key: os.environ/OPENAI_API_KEY
+
+  # other providers work the same way, e.g.:
+  # - model_name: claude-opus-4-5
+  #   litellm_params:
+  #     model: anthropic/claude-opus-4-5
+  #     api_key: os.environ/ANTHROPIC_API_KEY
+
+litellm_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

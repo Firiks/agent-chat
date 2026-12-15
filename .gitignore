@@ -1,0 +1,36 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Secrets / local config
+.env
+
+# Runtime artifacts
+logs/
+screenshots/
+*.log
+screenshot.png
+
+# Selector caches (generated at runtime)
+.cache_selectors/
+.smart_cache/
+*.html.cache
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Agents tmp files
+.superpowers/
+
+# OMP
+.omp/plugins/
